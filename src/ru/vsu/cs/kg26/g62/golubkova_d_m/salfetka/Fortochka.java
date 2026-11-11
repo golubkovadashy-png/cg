@@ -8,18 +8,19 @@ public class Fortochka extends JFrame {
     public Fortochka() {
         setTitle("Landscape");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
-        DrawPanel drawPanel = new DrawPanel();
-        drawPanel.setPreferredSize(new Dimension(900, 700));
-
-        add(drawPanel, BorderLayout.CENTER);
+        add(new DrawPanel(), BorderLayout.CENTER);
 
         pack();
         setLocationRelativeTo(null);
+        setResizable(true);
     }
 
     public static void main(String[] args) {
-        Fortochka window = new Fortochka();
-        window.setVisible(true);
+        SwingUtilities.invokeLater(() -> {
+            Fortochka window = new Fortochka();
+            window.setVisible(true);
+        });
     }
 }

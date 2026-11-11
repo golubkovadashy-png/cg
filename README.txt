@@ -1,24 +1,16 @@
-КАК ЗАПУСТИТЬ
+ГОТОВЫЙ ПРОЕКТ
 
-1. Откройте папку CG_Task1_Objects в IntelliJ IDEA.
-2. Укажите любой установленный JDK, например JDK 17 или JDK 21.
-3. Откройте файл:
-   src/ru/vsu/cs/kg26/g62/golubkova_d_m/salfetka/Fortochka.java
-4. Запустите метод main().
+1. Распакуйте архив.
+2. В IntelliJ IDEA: File -> Open -> выберите папку CG_Task1_Objects_FIXED.
+3. Если IDEA спросит JDK, выберите установленный JDK (8, 17 или 21 подходят).
+4. Откройте Main.java и нажмите зелёный треугольник рядом с main().
+   Также можно запускать Fortochka.java.
 
-СТРУКТУРА
+Проект не требует JavaFX, Maven, Gradle или дополнительных библиотек.
+Используется только Swing/AWT из стандартной Java.
 
-DrawPanel.java     — собирает сцену и задаёт порядок рисования.
-DrawingUtils.java  — содержит непосредственные команды Graphics2D.
-elements/Sun.java  — объект солнца.
-elements/Cloud.java — объект облака.
-elements/Mountain.java — объект горы.
-elements/House.java — объект дома.
-elements/Pine.java — объект сосны.
-elements/Sky.java — объект неба.
-elements/Lake.java — объект озера.
-elements/Ground.java — объект берега.
-elements/SunReflection.java — отражение солнца.
-
-Идея такая же, как показывал преподаватель:
-объект хранит свои параметры, а метод draw() передаёт их в DrawingUtils.
+Структура:
+- Main / Fortochka — запуск окна.
+- DrawPanel — собирает сцену и задаёт порядок рисования.
+- DrawingUtils — содержит команды Graphics2D.
+- elements — отдельные классы объектов: Sun, Cloud, Mountain, House, Pine и фоновые объекты.

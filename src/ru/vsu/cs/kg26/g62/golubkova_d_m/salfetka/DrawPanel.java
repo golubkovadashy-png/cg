@@ -17,23 +17,22 @@ public class DrawPanel extends JPanel {
     private final Cloud cloud1 = new Cloud(0, 0, 120);
     private final Cloud cloud2 = new Cloud(0, 0, 90);
 
-    private final Mountain farMountain1 = new Mountain(0, 0, 0, 130,
-            new Color(105, 95, 130));
-    private final Mountain farMountain2 = new Mountain(0, 0, 0, 170,
-            new Color(105, 95, 130));
-    private final Mountain farMountain3 = new Mountain(0, 0, 0, 120,
-            new Color(105, 95, 130));
+    private final Mountain farMountain1 = new Mountain(0, 0, 0, 130, new Color(105, 95, 130));
+    private final Mountain farMountain2 = new Mountain(0, 0, 0, 170, new Color(105, 95, 130));
+    private final Mountain farMountain3 = new Mountain(0, 0, 0, 120, new Color(105, 95, 130));
 
-    private final Mountain nearMountain1 = new Mountain(0, 0, 0, 90,
-            new Color(65, 70, 95));
-    private final Mountain nearMountain2 = new Mountain(0, 0, 0, 110,
-            new Color(65, 70, 95));
+    private final Mountain nearMountain1 = new Mountain(0, 0, 0, 90, new Color(65, 70, 95));
+    private final Mountain nearMountain2 = new Mountain(0, 0, 0, 110, new Color(65, 70, 95));
 
     private final House house = new House(0, 0, 170, 120);
 
     private final Pine pine1 = new Pine(0, 0, 150);
     private final Pine pine2 = new Pine(0, 0, 110);
     private final Pine pine3 = new Pine(0, 0, 130);
+
+    public DrawPanel() {
+        setPreferredSize(new Dimension(900, 700));
+    }
 
     @Override
     public void paint(Graphics gr) {
@@ -45,7 +44,6 @@ public class DrawPanel extends JPanel {
         int height = getHeight();
         double sunPosition = 0.75;
 
-        // Обновляем координаты объектов относительно размера панели.
         int sunX = (int) (width * sunPosition);
         sun.setPosition(sunX, height / 3);
         sunReflection.setX(sunX);
@@ -69,23 +67,19 @@ public class DrawPanel extends JPanel {
         // Рисуем от заднего плана к переднему.
         sky.draw(g, width, height);
         sun.draw(g);
-
         cloud1.draw(g);
         cloud2.draw(g);
 
         farMountain1.draw(g);
         farMountain2.draw(g);
         farMountain3.draw(g);
-
         nearMountain1.draw(g);
         nearMountain2.draw(g);
 
         lake.draw(g, width, height);
         sunReflection.draw(g, height);
-
         ground.draw(g, width, height);
         house.draw(g);
-
         pine1.draw(g);
         pine2.draw(g);
         pine3.draw(g);
