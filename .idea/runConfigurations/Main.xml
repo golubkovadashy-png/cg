@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="Main" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.Main" />
-    <module name="CG_Task1_Objects_FIXED" />
+    <module name="CG_Task1_Objects_TEACHER" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

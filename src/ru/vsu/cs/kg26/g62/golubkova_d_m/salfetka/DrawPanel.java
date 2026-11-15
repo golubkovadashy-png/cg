@@ -7,65 +7,69 @@ import java.awt.*;
 
 public class DrawPanel extends JPanel {
 
-    private final Sky sky = new Sky();
-    private final Lake lake = new Lake();
-    private final Ground ground = new Ground();
+    private Sky sky;
+    private Sun sun;
+    private Cloud cloud1;
+    private Cloud cloud2;
 
-    private final Sun sun = new Sun(0, 0, 55, 10);
-    private final SunReflection sunReflection = new SunReflection(0);
+    private Mountain farMountain1;
+    private Mountain farMountain2;
+    private Mountain farMountain3;
+    private Mountain nearMountain1;
+    private Mountain nearMountain2;
 
-    private final Cloud cloud1 = new Cloud(0, 0, 120);
-    private final Cloud cloud2 = new Cloud(0, 0, 90);
+    private Lake lake;
+    private SunReflection sunReflection;
+    private Ground ground;
+    private House house;
 
-    private final Mountain farMountain1 = new Mountain(0, 0, 0, 130, new Color(105, 95, 130));
-    private final Mountain farMountain2 = new Mountain(0, 0, 0, 170, new Color(105, 95, 130));
-    private final Mountain farMountain3 = new Mountain(0, 0, 0, 120, new Color(105, 95, 130));
-
-    private final Mountain nearMountain1 = new Mountain(0, 0, 0, 90, new Color(65, 70, 95));
-    private final Mountain nearMountain2 = new Mountain(0, 0, 0, 110, new Color(65, 70, 95));
-
-    private final House house = new House(0, 0, 170, 120);
-
-    private final Pine pine1 = new Pine(0, 0, 150);
-    private final Pine pine2 = new Pine(0, 0, 110);
-    private final Pine pine3 = new Pine(0, 0, 130);
+    private Pine pine1;
+    private Pine pine2;
+    private Pine pine3;
 
     public DrawPanel() {
-        setPreferredSize(new Dimension(900, 700));
+        int width = 900;
+        int height = 700;
+
+        setPreferredSize(new Dimension(width, height));
+
+        // Все объекты создаются ОДИН РАЗ в конструкторе.
+        sky = new Sky(width, height);
+        sun = new Sun(675, 233, 55, 10);
+
+        cloud1 = new Cloud(180, 116, 120);
+        cloud2 = new Cloud(400, 140, 90);
+
+        farMountain1 = new Mountain(0, 350, 300, 130,
+                new Color(105, 95, 130), true);
+        farMountain2 = new Mountain(300, 350, 300, 170,
+                new Color(105, 95, 130), true);
+        farMountain3 = new Mountain(600, 350, 300, 120,
+                new Color(105, 95, 130), true);
+
+        nearMountain1 = new Mountain(0, 350, 450, 90,
+                new Color(65, 70, 95), false);
+        nearMountain2 = new Mountain(450, 350, 450, 110,
+                new Color(65, 70, 95), false);
+
+        lake = new Lake(width, height);
+        sunReflection = new SunReflection(675, height);
+        ground = new Ground(width, height);
+
+        house = new House(180, 466, 170, 120);
+
+        pine1 = new Pine(540, 560, 150);
+        pine2 = new Pine(720, 560, 110);
+        pine3 = new Pine(810, 560, 130);
     }
 
     @Override
     public void paint(Graphics gr) {
         super.paint(gr);
-
         Graphics2D g = (Graphics2D) gr;
 
-        int width = getWidth();
-        int height = getHeight();
-        double sunPosition = 0.75;
-
-        int sunX = (int) (width * sunPosition);
-        sun.setPosition(sunX, height / 3);
-        sunReflection.setX(sunX);
-
-        cloud1.setPosition(width / 5, height / 6);
-        cloud2.setPosition(width * 4 / 9, height / 5);
-
-        farMountain1.setBounds(0, height / 2, width / 3);
-        farMountain2.setBounds(width / 3, height / 2, width / 3);
-        farMountain3.setBounds(width * 2 / 3, height / 2, width / 3);
-
-        nearMountain1.setBounds(0, height / 2, width / 2);
-        nearMountain2.setBounds(width / 2, height / 2, width / 2);
-
-        house.setPosition(width / 5, height * 2 / 3);
-
-        pine1.setPosition(width * 3 / 5, height * 4 / 5);
-        pine2.setPosition(width * 4 / 5, height * 4 / 5);
-        pine3.setPosition(width * 9 / 10, height * 4 / 5);
-
-        // Рисуем от заднего плана к переднему.
-        sky.draw(g, width, height);
+        // Здесь больше нет параметров объектов — только порядок рисования.
+        sky.draw(g);
         sun.draw(g);
         cloud1.draw(g);
         cloud2.draw(g);
@@ -76,10 +80,11 @@ public class DrawPanel extends JPanel {
         nearMountain1.draw(g);
         nearMountain2.draw(g);
 
-        lake.draw(g, width, height);
-        sunReflection.draw(g, height);
-        ground.draw(g, width, height);
+        lake.draw(g);
+        sunReflection.draw(g);
+        ground.draw(g);
         house.draw(g);
+
         pine1.draw(g);
         pine2.draw(g);
         pine3.draw(g);
