@@ -1,8 +1,8 @@
-package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.elements;
+package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
 
-public class Mountain {
+public class Mountain implements Drawable {
     private int x;
     private int y;
     private int width;
@@ -19,6 +19,7 @@ public class Mountain {
         this.snow = snow;
     }
 
+    @Override
     public void draw(Graphics2D g) {
         g.setColor(color);
 

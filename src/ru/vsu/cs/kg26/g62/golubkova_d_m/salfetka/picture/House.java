@@ -1,8 +1,8 @@
-package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.elements;
+package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
 
-public class House {
+public class House implements Drawable {
     private int x;
     private int y;
     private int width;
@@ -15,6 +15,7 @@ public class House {
         this.height = height;
     }
 
+    @Override
     public void draw(Graphics2D g) {
         // Коробка дома
         g.setColor(new Color(105, 70, 50));
@@ -36,7 +37,7 @@ public class House {
         drawWindow(g, x + 20, y + 30, 40, 40);
         drawWindow(g, x + width - 60, y + 30, 40, 40);
 
-        // Ручка двери
+        // Ручка
         g.setColor(new Color(220, 180, 90));
         g.fillOval(x + width / 2 + 10,
                 y + height * 3 / 4, 6, 6);
