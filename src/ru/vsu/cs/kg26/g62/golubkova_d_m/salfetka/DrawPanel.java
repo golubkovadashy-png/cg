@@ -26,7 +26,8 @@ public class DrawPanel extends JPanel {
         });
         t.start();
 
-        // По клику генерируем новый набор облаков и леса.
+        // По клику создаём новую случайную конфигурацию сцены:
+        // облака, горы, лодки и лес.
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {

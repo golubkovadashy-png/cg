@@ -4,10 +4,10 @@ import java.awt.*;
 
 public class Boat implements Drawable, Updatable {
     private double x;
-    private double y;
-    private int size;
-    private double speed;
-    private int worldWidth;
+    private final double y;
+    private final int size;
+    private final double speed;
+    private final int worldWidth;
     private double time;
 
     public Boat(double x, double y, int size, double speed, int worldWidth) {
@@ -24,8 +24,14 @@ public class Boat implements Drawable, Updatable {
         time += dt;
         x += speed * dt;
 
-        if (x > worldWidth + size) {
+        // Для лодок, плывущих вправо.
+        if (speed > 0 && x > worldWidth + size) {
             x = -size;
+        }
+
+        // Для лодок, плывущих влево.
+        if (speed < 0 && x < -size) {
+            x = worldWidth + size;
         }
     }
 
@@ -33,6 +39,7 @@ public class Boat implements Drawable, Updatable {
     public void draw(Graphics2D g) {
         int bx = (int) x;
         int by = (int) (y + Math.sin(time * 2) * 3);
+        int direction = speed >= 0 ? 1 : -1;
 
         // Корпус лодки
         g.setColor(new Color(95, 55, 35));
@@ -47,12 +54,12 @@ public class Boat implements Drawable, Updatable {
         g.setColor(new Color(65, 45, 35));
         g.drawLine(bx, by, bx, by - size);
 
-        // Парус
+        // Парус направлен в сторону движения лодки
         g.setColor(new Color(235, 220, 185));
         Polygon sail = new Polygon();
         sail.addPoint(bx, by - size + 5);
         sail.addPoint(bx, by - 8);
-        sail.addPoint(bx + size / 2, by - 15);
+        sail.addPoint(bx + direction * size / 2, by - 15);
         g.fillPolygon(sail);
     }
 }

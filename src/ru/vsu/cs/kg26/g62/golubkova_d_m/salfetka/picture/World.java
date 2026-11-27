@@ -6,24 +6,20 @@ import java.util.List;
 import java.util.Random;
 
 public class World implements Drawable, Updatable {
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
 
     private final Random rnd = new Random();
 
     private Sun sun;
+    private House house;
+    private SunReflection sunReflection;
+
     private final List<Cloud> clouds = new ArrayList<>();
     private final List<Pine> forest = new ArrayList<>();
-
-    private Mountain farMountain1;
-    private Mountain farMountain2;
-    private Mountain farMountain3;
-    private Mountain nearMountain1;
-    private Mountain nearMountain2;
-
-    private House house;
-    private Boat boat;
-    private SunReflection sunReflection;
+    private final List<Mountain> farMountains = new ArrayList<>();
+    private final List<Mountain> nearMountains = new ArrayList<>();
+    private final List<Boat> boats = new ArrayList<>();
 
     public World(int width, int height) {
         this.width = width;
@@ -41,59 +37,30 @@ public class World implements Drawable, Updatable {
         return height;
     }
 
+    // Неподвижные объекты создаём один раз.
     private void initializeStaticObjects() {
-        int horizon = getHeight() / 2;
         int sunX = getWidth() * 3 / 4;
 
         sun = new Sun(sunX, getHeight() / 3, 55, 10);
 
-        farMountain1 = new Mountain(
-                0, horizon, getWidth() / 3, 130,
-                new Color(105, 95, 130), true
-        );
-
-        farMountain2 = new Mountain(
-                getWidth() / 3, horizon, getWidth() / 3, 170,
-                new Color(105, 95, 130), true
-        );
-
-        farMountain3 = new Mountain(
-                getWidth() * 2 / 3, horizon, getWidth() / 3, 120,
-                new Color(105, 95, 130), true
-        );
-
-        nearMountain1 = new Mountain(
-                0, horizon, getWidth() / 2, 90,
-                new Color(65, 70, 95), false
-        );
-
-        nearMountain2 = new Mountain(
-                getWidth() / 2, horizon, getWidth() / 2, 110,
-                new Color(65, 70, 95), false
-        );
-
+        // Дом стал шире, а его дверь выше и свободнее расположена между окнами.
         house = new House(
-                getWidth() / 5,
+                getWidth() / 6,
                 getHeight() * 2 / 3,
-                170,
-                120
+                250,
+                130
         );
 
         sunReflection = new SunReflection(sunX, getHeight());
-
-        boat = new Boat(
-                80,
-                getHeight() * 13 / 20,
-                70,
-                35,
-                getWidth()
-        );
     }
 
-    // Заново создаём случайные облака и лес.
+    // По клику получаем новую случайную конфигурацию сцены.
     public void reinitialize() {
         clouds.clear();
         forest.clear();
+        farMountains.clear();
+        nearMountains.clear();
+        boats.clear();
 
         generateClouds(
                 4,
@@ -101,6 +68,32 @@ public class World implements Drawable, Updatable {
                 getHeight() / 12,
                 getWidth() - 30,
                 getHeight() / 4
+        );
+
+        // Случайная конфигурация дальних гор.
+        generateMountains(
+                farMountains,
+                4 + rnd.nextInt(3),
+                110,
+                190,
+                new Color(105, 95, 130),
+                true
+        );
+
+        // Случайная конфигурация ближних гор.
+        generateMountains(
+                nearMountains,
+                3 + rnd.nextInt(2),
+                75,
+                135,
+                new Color(65, 70, 95),
+                false
+        );
+
+        generateBoats(
+                4,
+                getHeight() / 2 + 65,
+                getHeight() * 13 / 20
         );
 
         generateForest(
@@ -112,9 +105,6 @@ public class World implements Drawable, Updatable {
         );
     }
 
-    // Генерация облаков сделана по той же идее, что у преподавателя:
-    // по X они распределены примерно равномерно, но имеют случайное смещение,
-    // по Y положение выбирается случайно.
     private void generateClouds(int n, int left, int top, int right, int bottom) {
         double dx = (right - left) / (double) (n + 1);
         int size = (int) (dx / 2);
@@ -129,6 +119,63 @@ public class World implements Drawable, Updatable {
             double speed = 12 + rnd.nextDouble() * 18;
 
             clouds.add(new Cloud(
+                    x,
+                    y,
+                    size,
+                    speed,
+                    getWidth()
+            ));
+        }
+    }
+
+    // Генерация случайной цепочки гор. Ширина каждой горы немного больше шага,
+    // поэтому соседние горы перекрываются и не оставляют пустых промежутков.
+    private void generateMountains(List<Mountain> mountains,
+                                   int n,
+                                   int minHeight,
+                                   int maxHeight,
+                                   Color color,
+                                   boolean canHaveSnow) {
+        int horizon = getHeight() / 2;
+        double step = getWidth() / (double) n;
+
+        for (int i = 0; i < n; i++) {
+            int mountainWidth = (int) (step * (1.35 + rnd.nextDouble() * 0.35));
+            int mountainHeight = minHeight
+                    + rnd.nextInt(maxHeight - minHeight + 1);
+
+            int x = (int) (i * step - step * 0.20
+                    + (rnd.nextDouble() * 2 - 1) * step * 0.06);
+
+            boolean snow = canHaveSnow && rnd.nextDouble() < 0.75;
+
+            mountains.add(new Mountain(
+                    x,
+                    horizon,
+                    mountainWidth,
+                    mountainHeight,
+                    color,
+                    snow
+            ));
+        }
+    }
+
+    // Создаём несколько лодок. Половина движется вправо, половина — влево.
+    private void generateBoats(int n, int top, int bottom) {
+        int left = getWidth() / 2;
+        int right = getWidth() - 55;
+        double dx = (right - left) / (double) (n + 1);
+
+        for (int i = 0; i < n; i++) {
+            double x = left + dx * (i + 1)
+                    + (rnd.nextDouble() * 2 - 1) * dx / 5;
+            double y = top + rnd.nextDouble() * (bottom - top);
+            int size = 48 + rnd.nextInt(23);
+
+            double speedValue = 16 + rnd.nextDouble() * 18;
+            double speed = (i % 2 == 0) ? speedValue : -speedValue;
+
+            boats.add(new Boat(
                     x,
                     y,
                     size,
@@ -158,7 +205,10 @@ public class World implements Drawable, Updatable {
             cloud.update(dt);
         }
 
-        boat.update(dt);
+        for (Boat boat : boats) {
+            boat.update(dt);
+        }
+
         sunReflection.update(dt);
     }
 
@@ -173,16 +223,20 @@ public class World implements Drawable, Updatable {
             cloud.draw(g);
         }
 
-        farMountain1.draw(g);
-        farMountain2.draw(g);
-        farMountain3.draw(g);
+        for (Mountain mountain : farMountains) {
+            mountain.draw(g);
+        }
 
-        nearMountain1.draw(g);
-        nearMountain2.draw(g);
+        for (Mountain mountain : nearMountains) {
+            mountain.draw(g);
+        }
 
         drawLake(g);
         sunReflection.draw(g);
-        boat.draw(g);
+
+        for (Boat boat : boats) {
+            boat.draw(g);
+        }
 
         drawGround(g);
         house.draw(g);

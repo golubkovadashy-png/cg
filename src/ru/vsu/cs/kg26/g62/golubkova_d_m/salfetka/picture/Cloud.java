@@ -1,13 +1,33 @@
 package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class Cloud implements Drawable, Updatable {
+    private static class OvalPart {
+        private final int dx;
+        private final int dy;
+        private final int width;
+        private final int height;
+
+        public OvalPart(int dx, int dy, int width, int height) {
+            this.dx = dx;
+            this.dy = dy;
+            this.width = width;
+            this.height = height;
+        }
+    }
+
     private double x;
     private double y;
-    private int size;
-    private double speed;
-    private int worldWidth;
+    private final int size;
+    private final double speed;
+    private final int worldWidth;
+
+    private final List<OvalPart> parts = new ArrayList<>();
+    private final Random rnd = new Random();
 
     public Cloud(double x, double y, int size, double speed, int worldWidth) {
         this.x = x;
@@ -15,6 +35,42 @@ public class Cloud implements Drawable, Updatable {
         this.size = size;
         this.speed = speed;
         this.worldWidth = worldWidth;
+
+        generateShape();
+    }
+
+    // Облако состоит из случайного количества случайных овалов.
+    // Все дополнительные овалы находятся рядом с центральным,
+    // поэтому визуально они образуют одно целое облако.
+    private void generateShape() {
+        parts.clear();
+
+        int amount = 5 + rnd.nextInt(4); // от 5 до 8 овалов
+
+        int centerWidth = (int) (size * (0.70 + rnd.nextDouble() * 0.20));
+        int centerHeight = (int) (size * (0.28 + rnd.nextDouble() * 0.12));
+
+        parts.add(new OvalPart(
+                -centerWidth / 2,
+                -centerHeight / 2,
+                centerWidth,
+                centerHeight
+        ));
+
+        for (int i = 1; i < amount; i++) {
+            int w = (int) (size * (0.38 + rnd.nextDouble() * 0.28));
+            int h = (int) (size * (0.22 + rnd.nextDouble() * 0.18));
+
+            int centerDx = (int) ((rnd.nextDouble() * 2 - 1) * centerWidth * 0.35);
+            int centerDy = (int) ((rnd.nextDouble() * 2 - 1) * centerHeight * 0.35);
+
+            parts.add(new OvalPart(
+                    centerDx - w / 2,
+                    centerDy - h / 2,
+                    w,
+                    h
+            ));
+        }
     }
 
     @Override
@@ -24,24 +80,20 @@ public class Cloud implements Drawable, Updatable {
 
         g.setColor(new Color(225, 180, 175));
 
-        // Левая часть
-        g.fillOval(cx - size / 2, cy,
-                size * 2 / 3, size / 4);
-
-        // Центральная верхняя часть
-        g.fillOval(cx - size / 4, cy - size / 8,
-                size / 2, size / 3);
-
-        // Правая часть
-        g.fillOval(cx, cy,
-                size * 2 / 3, size / 4);
+        for (OvalPart part : parts) {
+            g.fillOval(
+                    cx + part.dx,
+                    cy + part.dy,
+                    part.width,
+                    part.height
+            );
+        }
     }
 
     @Override
     public void update(double dt) {
         x += speed * dt;
 
-        // Облако вышло справа — возвращаем его слева.
         if (x > worldWidth + size) {
             x = -size;
         }
