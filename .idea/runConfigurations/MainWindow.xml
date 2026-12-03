@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="MainWindow" type="Application" factoryName="Application">
     <option name="MAIN_CLASS_NAME" value="ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.MainWindow" />
-    <module name="CG_Task1_TeacherComments" />
+    <module name="CG_Task1_Scaled" />
     <method v="2">
       <option name="Make" enabled="true" />
     </method>

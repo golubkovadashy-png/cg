@@ -1,6 +1,7 @@
 package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
+import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.utils.ScreenConverter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -24,17 +25,15 @@ public class Cloud implements Drawable, Updatable {
     private double y;
     private final int size;
     private final double speed;
-    private final int worldWidth;
 
     private final List<OvalPart> parts = new ArrayList<>();
     private final Random rnd = new Random();
 
-    public Cloud(double x, double y, int size, double speed, int worldWidth) {
+    public Cloud(double x, double y, int size, double speed) {
         this.x = x;
         this.y = y;
         this.size = size;
         this.speed = speed;
-        this.worldWidth = worldWidth;
 
         generateShape();
     }
@@ -74,28 +73,27 @@ public class Cloud implements Drawable, Updatable {
     }
 
     @Override
-    public void draw(Graphics2D g) {
-        int cx = (int) x;
-        int cy = (int) y;
+    public void draw(Graphics2D g, ScreenConverter sc) {
+        double cx = x;
+        double cy = y;
 
         g.setColor(new Color(225, 180, 175));
 
         for (OvalPart part : parts) {
-            g.fillOval(
-                    cx + part.dx,
-                    cy + part.dy,
-                    part.width,
-                    part.height
-            );
+            g.fillOval(sc.x(cx + part.dx), sc.y(cy + part.dy), sc.d(part.width), sc.d(part.height));
         }
+    }
+
+    public boolean isOutside(double worldWidth) {
+        // Все овалы уже вышли за правую границу.
+        for (OvalPart part : parts) {
+            if (x + part.dx < worldWidth) return false;
+        }
+        return true;
     }
 
     @Override
     public void update(double dt) {
         x += speed * dt;
-
-        if (x > worldWidth + size) {
-            x = -size;
-        }
     }
 }

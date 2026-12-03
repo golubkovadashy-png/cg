@@ -1,6 +1,7 @@
 package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
+import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.utils.ScreenConverter;
 
 public class Mountain implements Drawable {
     private int x;
@@ -20,26 +21,23 @@ public class Mountain implements Drawable {
     }
 
     @Override
-    public void draw(Graphics2D g) {
+    public void draw(Graphics2D g, ScreenConverter sc) {
         g.setColor(color);
 
         Polygon mountain = new Polygon();
-        mountain.addPoint(x, y);
-        mountain.addPoint(x + width / 2, y - height);
-        mountain.addPoint(x + width, y);
+        mountain.addPoint(sc.x(x), sc.y(y));
+        mountain.addPoint(sc.x(x + width / 2), sc.y(y - height));
+        mountain.addPoint(sc.x(x + width), sc.y(y));
         g.fillPolygon(mountain);
 
         if (snow) {
             g.setColor(new Color(220, 215, 220));
 
             Polygon snowTop = new Polygon();
-            snowTop.addPoint(x + width / 2, y - height);
-            snowTop.addPoint(x + width / 2 - width / 10,
-                    y - height + height / 4);
-            snowTop.addPoint(x + width / 2,
-                    y - height + height / 5);
-            snowTop.addPoint(x + width / 2 + width / 10,
-                    y - height + height / 4);
+            snowTop.addPoint(sc.x(x + width / 2), sc.y(y - height));
+            snowTop.addPoint(sc.x(x + width / 2 - width / 10), sc.y(y - height + height / 4));
+            snowTop.addPoint(sc.x(x + width / 2), sc.y(y - height + height / 5));
+            snowTop.addPoint(sc.x(x + width / 2 + width / 10), sc.y(y - height + height / 4));
 
             g.fillPolygon(snowTop);
         }

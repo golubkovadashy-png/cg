@@ -5,7 +5,7 @@ import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture.World;
 import javax.swing.*;
 import java.awt.*;
 
-public class MainWindow extends JDialog {
+public class MainWindow extends JFrame {
     private JPanel contentPane;
     private JPanel drawArea;
 
@@ -17,7 +17,6 @@ public class MainWindow extends JDialog {
         }
 
         setContentPane(contentPane);
-        setModal(true);
         setTitle("Computer Graphics - Task 1");
 
         World world = new World(900, 700);
@@ -34,15 +33,17 @@ public class MainWindow extends JDialog {
     }
 
     public static void main(String[] args) {
-        MainWindow frame = new MainWindow();
-
-        // Для JDialog используется DISPOSE_ON_CLOSE.
-        // После закрытия единственного окна JVM завершается автоматически.
-        frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-
-        frame.pack();
-        frame.setResizable(false);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                MainWindow frame = new MainWindow();
+                frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
+                frame.pack();
+                frame.setMinimumSize(new Dimension(360, 280));
+                frame.setResizable(true);
+                frame.setLocationRelativeTo(null);
+                frame.setVisible(true);
+            }
+        });
     }
 }

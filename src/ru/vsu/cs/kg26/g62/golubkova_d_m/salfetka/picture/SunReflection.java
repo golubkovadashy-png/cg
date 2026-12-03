@@ -1,6 +1,7 @@
 package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture;
 
 import java.awt.*;
+import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.utils.ScreenConverter;
 
 public class SunReflection implements Drawable, Updatable {
     private int x;
@@ -19,8 +20,11 @@ public class SunReflection implements Drawable, Updatable {
     }
 
     @Override
-    public void draw(Graphics2D g) {
+    public void draw(Graphics2D g, ScreenConverter sc) {
         g.setColor(new Color(235, 175, 105));
+
+        Stroke oldStroke = g.getStroke();
+        g.setStroke(new BasicStroke(Math.max(0.5f, sc.d(1))));
 
         // Блики немного смещаются и меняют длину.
         for (int i = 0; i < 8; i++) {
@@ -30,12 +34,8 @@ public class SunReflection implements Drawable, Updatable {
             int shift = (int) (Math.sin(time * 2 + i * 0.8) * 6);
             int change = (int) (Math.sin(time * 3 + i) * 5);
 
-            g.drawLine(
-                    x - halfWidth + shift,
-                    y,
-                    x + halfWidth + change + shift,
-                    y
-            );
+            g.drawLine(sc.x(x - halfWidth + shift), sc.y(y), sc.x(x + halfWidth + change + shift), sc.y(y));
         }
+        g.setStroke(oldStroke);
     }
 }

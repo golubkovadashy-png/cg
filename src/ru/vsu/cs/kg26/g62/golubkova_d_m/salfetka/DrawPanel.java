@@ -1,49 +1,46 @@
 package ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka;
 
 import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture.World;
-
+import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.picture.Updatable;
+import ru.vsu.cs.kg26.g62.golubkova_d_m.salfetka.utils.UpdateManager;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 
 public class DrawPanel extends JPanel {
-    private World w;
-    private Timer t;
+    private final World w;
+    private final UpdateManager um;
 
     public DrawPanel(World world) {
         w = world;
-
         setPreferredSize(new Dimension(w.getWidth(), w.getHeight()));
-        setBackground(Color.WHITE);
-
-        // 40 мс = примерно 25 обновлений в секунду.
-        t = new Timer(40, new AbstractAction() {
+        setBackground(Color.BLACK);
+        um = new UpdateManager(40, new Updatable() {
             @Override
-            public void actionPerformed(ActionEvent actionEvent) {
-                w.update(0.04);
-                repaint();
-            }
-        });
-        t.start();
-
-        // По клику создаём новую случайную конфигурацию сцены:
-        // облака, горы, лодки и лес.
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                w.reinitialize();
+            public void update(double dt) {
+                w.update(dt);
                 repaint();
             }
         });
     }
 
     @Override
+    public void addNotify() {
+        super.addNotify();
+        um.start();
+    }
+
+    @Override
+    public void removeNotify() {
+        um.stop();
+        super.removeNotify();
+    }
+
+    @Override
     protected void paintComponent(Graphics gr) {
+        super.paintComponent(gr);
         Graphics2D g = (Graphics2D) gr;
-
-        g.setColor(Color.WHITE);
-        g.clearRect(0, 0, getWidth(), getHeight());
-
-        w.draw(g);
+        if (getWidth() > 0 && getHeight() > 0) {
+            w.draw(g, getWidth(), getHeight());
+        }
     }
 }
